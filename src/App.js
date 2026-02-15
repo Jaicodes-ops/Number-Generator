@@ -1,23 +1,33 @@
-import logo from './logo.svg';
+import { useState } from 'react';
 import './App.css';
 
 function App() {
+  const [randomNumber, setRandomNumber] = useState(null);
+
+  const generateRandomNumber = () => {
+    const newNumber = Math.floor(Math.random() * 100) + 1;
+    setRandomNumber(newNumber);
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className="container">
+        <h1>Random Number Generator</h1>
+        
+        <div className="number-display">
+          {randomNumber === null ? (
+            <p className="placeholder">No number generated yet</p>
+          ) : (
+            <p className="generated-number">{randomNumber}</p>
+          )}
+        </div>
+        
+        <button className="generate-btn" onClick={generateRandomNumber}>
+          Generate Random Number
+        </button>
+        
+        <p className="range-info">Range: 1 - 100</p>
+      </div>
     </div>
   );
 }
